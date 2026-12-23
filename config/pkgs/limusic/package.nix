@@ -5,6 +5,7 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpm_12,
+  nodejs_26,
   pnpmConfigHook,
   mpv,
   webkitgtk_6_0,
@@ -12,13 +13,13 @@
   openssl,
   pkg-config,
   wrapGAppsHook3,
-   libx11,
-   libxcursor,
-   libxext,
-   libxfixes,
-   libxi,
-   libxrandr,
-   libxrender,
+  libx11,
+  libxcursor,
+  libxext,
+  libxfixes,
+  libxi,
+  libxrandr,
+  libxrender,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -32,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-JXLVDMdPg0joisjhmv9CRclWCvV7K0AMq1Soc/PQxZQ=";
   };
 
-  cargoVendorDir = rustPlatform.importCargoLock {
+  cargoLock = {
     lockFile = ./Cargo.lock;
   };
 
@@ -44,7 +45,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-kCeM8uO1hFJZg+X60seU9AiIAxZvkPJ9Lb4FoypLQsQ=";   
   };
   pnpmRoot = "ui";
-  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
+  nativeBuildInputs = [
+    pkg-config
+    wrapGAppsHook3
+    pnpm_12
+    pnpmConfigHook
+    nodejs_26
+  ];
 
   buildInputs = [
     mpv
@@ -53,7 +60,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     libx11 libxcursor libxext libxfixes
     libxi libxrandr libxrender
-    pnpm_12 pnpmConfigHook
   ];
 
   preBuild = ''
