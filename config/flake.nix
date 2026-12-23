@@ -3,7 +3,7 @@
 
   outputs = { self, nixpkgs }: {
     packages.x86_64-linux = {
-      # limusic = nixpkgs.legacyPackages.x86_64-linux.callPackage (./pkgs/limusic/package.nix) { };
+      limusic = nixpkgs.legacyPackages.x86_64-linux.callPackage (./pkgs/limusic/package.nix) { };
       stig-plymouth = nixpkgs.legacyPackages.x86_64-linux.callPackage (./pkgs/stig-plymouth/package.nix) {
           themeName = "stig-plymouth";
           primaryHex = "#77b6e1";
@@ -16,7 +16,7 @@
           labelText = "";
           labelFont = null;
         };
-      sable = nixpkgs.legacyPackages.x86_64-linux.callPackage (./pkgs/sable/package.nix) { };
+      sable-electron = nixpkgs.legacyPackages.x86_64-linux.callPackage (./pkgs/sable-electron/package.nix) { };
     };
   };
 }
