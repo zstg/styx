@@ -16,6 +16,7 @@
           labelText = "";
           labelFont = null;
         };
+      sable = nixpkgs.legacyPackages.x86_64-linux.callPackage (./pkgs/sable/package.nix) { };
     };
   };
 }
