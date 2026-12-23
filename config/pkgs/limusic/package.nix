@@ -4,6 +4,7 @@
   rustPlatform,
   fetchFromGitHub,
   fetchPnpmDeps,
+  fetchurl,
   pnpm_12,
   nodejs_26,
   pnpmConfigHook,
@@ -62,15 +63,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxi libxrandr libxrender
   ];
 
+  # Pre-fetch the prebuilt V8 static lib so the v8 crate doesn't download at build time
+  librusty_v8 = fetchurl {
+    url = "https://github.com/denoland/rusty_v8/releases/download/v130.0.7/librusty_v8_release_x86_64-unknown-linux-gnu.a.gz";
+    sha256 = "sha256-pkdsuU6bAkcIHEZUJOt5PXdzK424CEgTLXjLtQ80t10=";
+  };
+
+  env.RUSTY_V8_ARCHIVE = finalAttrs.librusty_v8;
+
+  RUSTFLAGS = "-L native=${mpv}/lib";
+  doCheck = false;
+
   preBuild = ''
     cd ui
     pnpm install --frozen-lockfile
     pnpm build
     cd ..
   '';
-
-  RUSTFLAGS = "-L native=${mpv}/lib";
-  doCheck = false;
 
   installPhase = ''
     install -Dm755 target/release/limusic $out/bin/limusic
