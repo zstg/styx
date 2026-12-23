@@ -8,7 +8,7 @@
   nodejs_26,
   pnpmConfigHook,
   mpv,
-  webkitgtk_6_0,
+  webkitgtk_4_1,
   librsvg,
   openssl,
   pkg-config,
@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     mpv
-    webkitgtk_6_0.dev
+    webkitgtk_4_1.dev
     librsvg
     openssl
     libx11 libxcursor libxext libxfixes
