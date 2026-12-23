@@ -3,7 +3,9 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
-  fetchNpmDeps,
+  fetchPnpmDeps,
+  pnpm_12,
+  pnpmConfigHook,
   mpv,
   webkitgtk_6_0,
   librsvg,
@@ -34,11 +36,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     lockFile = ./Cargo.lock;
   };
 
-  pnpmDeps = fetchNpmDeps {
+  pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
+    pnpm = pnpm_12;
+    fetcherVersion = 4;
+    sourceRoot = "${finalAttrs.src.name}/ui";
     hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";   
   };
-
+  pnpmRoot = "ui";
   nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
 
   buildInputs = [
@@ -48,6 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     libx11 libxcursor libxext libxfixes
     libxi libxrandr libxrender
+    pnpm_12 pnpmConfigHook
   ];
 
   preBuild = ''
