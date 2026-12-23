@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     mpv
-    webkitgtk_6_0
+    webkitgtk_6_0.dev
     librsvg
     openssl
     libx11 libxcursor libxext libxfixes
