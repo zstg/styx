@@ -13,7 +13,7 @@
 }:
 
 let
-  pname = "sable";
+  pname = "sable-electron";
   version = "unstable";
 
   rawTrayIcon = fetchurl {
