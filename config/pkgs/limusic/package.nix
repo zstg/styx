@@ -71,6 +71,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.RUSTY_V8_ARCHIVE = finalAttrs.librusty_v8;
 
+  mecab-ipadic = fetchurl {
+    url = "https://github.com/lindera/mecab-ipadic/archive/refs/tags/2.7.0-20070801.tar.gz";
+    sha256 = "sha256-CZ5G6A1V58DWkGeDr/cTdI4a6Q9Gxe+W7BU7vwm/VVA=";
+  };
+
+  env.LINDERA_BUILD_DICTIONARY_CACHE_DIR = "$TMPDIR/lindera-cache";
+  preConfigure = ''
+  mkdir -p "$LINDERA_BUILD_DICTIONARY_CACHE_DIR/0.30.0"
+  cp ${finalAttrs.mecab-ipadic} \
+    "$LINDERA_BUILD_DICTIONARY_CACHE_DIR/0.30.0/mecab-ipadic-2.7.0-20070801.tar.gz"
+  '';
+   
   RUSTFLAGS = "-L native=${mpv}/lib";
   doCheck = false;
 
