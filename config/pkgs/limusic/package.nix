@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "SimoHypers";
     repo = "limusic";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0b3q76z9nkwiqg4nm94yv4na3fq9plicfscwx2nfwa5dll074rf0";
+    hash = "sha256-JXLVDMdPg0joisjhmv9CRclWCvV7K0AMq1Soc/PQxZQ=";
   };
 
   cargoVendorDir = rustPlatform.importCargoLock {
