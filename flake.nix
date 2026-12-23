@@ -40,6 +40,9 @@
       };
     });
 
+
+    overlays.default = final: prev: import ./config/packages.nix { pkgs = final; };
+
     nixosModules.default = { config, pkgs, lib, ... }:
     let cfg = config.services.nixcache-proxy;
     in {
@@ -47,7 +50,7 @@
         enable = lib.mkEnableOption "nixcache-proxy OCI substituter bridge";
         repo = lib.mkOption {
           type = lib.types.str;
-          default = "cmspam/nixcache-oci";
+          default = "zstg/styx";
           description = "GitHub owner/repo hosting the OCI cache.";
         };
         port = lib.mkOption {
