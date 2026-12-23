@@ -4,3 +4,4 @@ result-*
 __pycache__
 *.pyc
 test/run-in-container.sh
+secret.key
