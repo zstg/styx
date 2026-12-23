@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pnpm = pnpm_12;
     fetcherVersion = 4;
     sourceRoot = "${finalAttrs.src.name}/ui";
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";   
+    hash = "sha256-kCeM8uO1hFJZg+X60seU9AiIAxZvkPJ9Lb4FoypLQsQ=";   
   };
   pnpmRoot = "ui";
   nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
