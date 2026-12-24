@@ -1,5 +1,7 @@
 { pkgs }:
-
+let
+  zig-master-bin = pkgs.callPackage ./pkgs/zig-master-bin/package.nix {};
+in
 {
   limusic = pkgs.callPackage ./pkgs/limusic/package.nix {};
 
@@ -16,5 +18,7 @@
     labelFont = null;
   };
 
+  inherit zig-master-bin;
   sable-electron = pkgs.callPackage ./pkgs/sable-electron/package.nix {};
+  zls-master-bin = pkgs.callPackage ./pkgs/zls-master-bin/package.nix { inherit zig-master-bin; };
 }
