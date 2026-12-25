@@ -10,7 +10,7 @@
 
 let
   pname = "zls-master-bin";
-  version = "0.18.0-dev.1936+475c4cee8";
+  version = "0.18.0-dev.79+ceb8d3f6";
 
   zlsArch = {
     x86_64-linux = "x86_64";

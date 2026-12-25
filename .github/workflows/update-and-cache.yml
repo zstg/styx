@@ -27,6 +27,14 @@ jobs:
             echo ">>> No signing key configured — cache will be unsigned"
           fi
 
+      - name: Update upstream packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash config/pkgs/zig-master-bin/update.sh
+          bash config/pkgs/zls-master-bin/update.sh
+          bash config/pkgs/limusic/update.sh
+
       - name: Log in to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
@@ -36,20 +44,23 @@ jobs:
           nix flake update
           echo ">>> Flake inputs updated"
 
-      - name: Commit flake.lock if changed
+      - name: Commit updates if changed
         run: |
-          cd config
-          if git diff --quiet flake.lock 2>/dev/null; then
-            echo ">>> No input changes"
+          if git diff --quiet; then
+            echo ">>> No updates"
           else
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add flake.lock
-            git commit -m "config: update flake inputs
+            git add \
+              config/flake.lock \
+              config/pkgs/zig-master-bin/package.nix \
+              config/pkgs/zls-master-bin/package.nix \
+              config/pkgs/limusic/package.nix
+            git commit -m "auto: update flake inputs and packages
 
-          Automated flake update by update-and-cache workflow."
+          Automated update by update-and-cache workflow."
             git push
-            echo ">>> Committed updated flake.lock"
+            echo ">>> Committed updates"
           fi
 
       - name: Build and publish cache

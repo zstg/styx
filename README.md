@@ -12,7 +12,7 @@ Uses GitHub Container Registry (GHCR) as a storage backend — NARs are stored a
 
 3. A **local proxy** serves narinfo from a cached index (zero-latency lookups) and fetches NAR blobs from GHCR on demand. Paths available on upstream caches are served transparently from there.
 
-4. **Automated updates**: a weekly workflow runs `nix flake update`, rebuilds, and caches new packages so your systems stay current.
+4. **Automated updates**: a twice-daily workflow updates `nix flake` inputs and the custom package sources, rebuilds, and caches new packages so your systems stay current.
 
 ## Quick start
 
@@ -103,10 +103,14 @@ The public key is also automatically committed to `public-key.txt` in the repo r
 
 ### Automated updates
 
-The `update-and-cache` workflow runs weekly to:
-1. `nix flake update` in `config/`
-2. Commit the new `flake.lock`
-3. Rebuild and cache any new packages
+The `update-and-cache` workflow runs twice daily to:
+1. Run the package updater scripts:
+   - `config/pkgs/zig-master-bin/update.sh`
+   - `config/pkgs/zls-master-bin/update.sh`
+   - `config/pkgs/limusic/update.sh`
+2. `nix flake update` in `config/`
+3. Commit changed `flake.lock` and `package.nix` files
+4. Rebuild and cache any new packages
 
 Trigger manually anytime: `gh workflow run update-and-cache.yml`
 
