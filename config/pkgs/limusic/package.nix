@@ -7,11 +7,11 @@
 
 let
   pname = "limusic";
-  version = "1.6.0";
+  version = "2.0.0";
 
   src = fetchurl {
     url = "https://github.com/SimoHypers/limusic/releases/download/v${version}/limusic_${version}_amd64.AppImage";
-    hash = "sha256-BaJDz/7whzb64q4adQ5I78g+d0ffWs2A83rCs9BnvVc=";
+    hash = "sha256-EAEjlwTgug/uL3dpIzA6crzK00YPVsg8BJpkC1fdCDs=";
   };
 
   desktopItem = makeDesktopItem {
