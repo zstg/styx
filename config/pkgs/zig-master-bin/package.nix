@@ -9,7 +9,7 @@
 }:
 
 let
-  version = "0.18.0-dev.2036+f914f9f60"; # see https://ziglang.org/download/index.json
+  version = "0.18.0-dev.2038+a539e62dd"; # see https://ziglang.org/download/index.json
 
   zigArch = {
     x86_64-linux = "x86_64";
@@ -18,8 +18,8 @@ let
     or (throw "Unsupported platform: ${stdenv.hostPlatform.system}");
 
   hashes = {
-    x86_64-linux = "sha256-WNpnffVlPRsAxjqG0ClzarUQyGJGtl+SV7HuJujC9m8=";
-    aarch64-linux = "sha256-VQ53Hcfk2zNDNpG6qWxQWJxSqEgHMWaltmefJAWh4f4=";
+    x86_64-linux = "sha256-ni+hPQauGz2LlrvTX9tWubysVU07DfqoLFMF7eLgnk4=";
+    aarch64-linux = "sha256-rxHlBMjHDIvwOz2iw6Rxng1BDW4tIrH57nCmmEuu25s=";
   };
 
   src = fetchurl {
