@@ -1,9 +1,9 @@
 { pkgs }:
 let
-  zig-master-bin = pkgs.callPackage ./pkgs/zig-master-bin/package.nix {};
+  zig-master-bin = pkgs.callPackage ./pkgs/zig-master-bin/package.nix { };
 in
 {
-  limusic = pkgs.callPackage ./pkgs/limusic/package.nix {};
+  limusic = pkgs.callPackage ./pkgs/limusic/package.nix { };
 
   stig-plymouth = pkgs.callPackage ./pkgs/stig-plymouth/package.nix {
     themeName = "stig-plymouth";
@@ -19,7 +19,7 @@ in
   };
 
   inherit zig-master-bin;
-  sable-electron = pkgs.callPackage ./pkgs/sable-electron/package.nix {};
+  sable-electron = pkgs.callPackage ./pkgs/sable-electron/package.nix { };
   zls-master-bin = pkgs.callPackage ./pkgs/zls-master-bin/package.nix { inherit zig-master-bin; };
-  zapfast-latest = pkgs.callPackage ./pkgs/zapfast-latest/package.nix {};
+  zapfast-latest = pkgs.callPackage ./pkgs/zapfast-latest/package.nix { };
 }
