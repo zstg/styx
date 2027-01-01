@@ -21,4 +21,5 @@ in
   inherit zig-master-bin;
   sable-electron = pkgs.callPackage ./pkgs/sable-electron/package.nix {};
   zls-master-bin = pkgs.callPackage ./pkgs/zls-master-bin/package.nix { inherit zig-master-bin; };
+  zapfast-latest = pkgs.callPackage ./pkgs/zapfast-latest/package.nix {};
 }
